@@ -1,5 +1,9 @@
 # Como se percorre o Atlas
 
+## Da proposta para a jornada
+
+A abertura mostra a proposta e os dois preços de uma aula por semana mesmo com JavaScript desligado. Com JavaScript, os seletores de nome e frequência atualizam o texto no lugar e a combinação fica no endereço. **Começar a jornada** abre o Atlas e preenche a frequência da loja. O visitante equipa o passe quando escolhe guardá-lo na mochila. A marca no canto do Atlas permite voltar à proposta.
+
 ## Três comportamentos para os mesmos destinos
 
 | Mundo | Movimento | Entrada e saída |

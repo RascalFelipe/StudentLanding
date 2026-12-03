@@ -4,11 +4,16 @@
 
 ## O primeiro quadro
 
-O Vale da Retomada já está aberto. A pessoa vê a trilha, os lugares, as aulas online com Felipe e a fala do guia.
+A primeira tela começa com a pergunta em teste **“Quer economizar tempo?”**. Para quem já recomeçou o inglês várias vezes, economizar tempo tem um sentido concreto. A primeira conversa aproveita o que a pessoa já sabe e parte de algo que ela quer dizer hoje.
 
-> Já tentou aprender inglês e sente que vive recomeçando? Venha comigo. Vamos descobrir o que você já consegue dizer.
+| Pergunta | Resposta que aparece na abertura |
+| --- | --- |
+| Quem ensina? | Felipe Diniz, professor de inglês e ex-intérprete. |
+| Por que ele ensina? | Para despertar o prazer de aprender inglês e a vontade de continuar depois da aula. |
+| Como funciona? | São aulas online ao vivo de 60 minutos, individuais ou em grupo. O aluno ensaia uma conversa, recebe uma dica e tenta de novo. |
+| Quanto custa? | O valor mensal por pessoa aparece nos dois formatos para a mesma frequência. O seletor permite comparar uma, duas ou três aulas semanais. A loja usa a mesma [tabela de referência](../prototipo/oferta.js). |
 
-A primeira ação é caminhar com Felipe. Quem chegou por um motivo específico pode tocar em um destino no mapa, usar os atalhos, abrir o aplicativo correspondente no computador ou sintonizar a cidade.
+**Começar a jornada** abre o Vale da Retomada. Felipe convida a pensar em alguém com quem o aluno gostaria de conversar em inglês. A pessoa pode caminhar com ele ou tocar em um destino para ir direto. Também pode escolher o computador ou sintonizar a cidade.
 
 ## Um percurso contínuo
 
@@ -51,4 +56,4 @@ No guia visual, os três perfis são personagens de demonstração. Os textos de
 
 ## Primeiro teste de leitura
 
-Mostre o mapa por cinco segundos e pergunte o que a pessoa pode contratar, com quem caminha e como entraria em um lugar. Depois, peça que encontre o valor da aula individual e o contato sem seguir o percurso. Por fim, peça que escolha um relato pelo próprio objetivo e conte o que entendeu. Observe onde ela hesita antes de aumentar a quantidade de movimento.
+Mostre a abertura por cinco segundos e pergunte para quem são as aulas, quem ensina, o que acontece em uma aula e quanto custa estudar com um encontro por semana. Ao testar o preço, peça que a pessoa diga também qual é o período de cobrança. A seguir, peça que compare dois encontros por semana nos dois formatos e entre na jornada. Observe se encontra o mesmo valor na loja e se consegue experimentar uma conversa ou chegar ao contato.

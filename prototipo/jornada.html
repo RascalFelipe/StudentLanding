@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="jornada">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101f20"><meta name="color-scheme" content="dark">
+  <title>Atlas do Inglês · BEST com Felipe Diniz</title>
+  <meta name="description" content="Uma jornada jogável pelas aulas online de inglês da BEST. Caminhe com Felipe, experimente uma conversa e visite a loja de aulas.">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="preload" href="assets/fontes/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="oferta.js" defer></script>
+  <script src="conteudo.js" defer></script><script src="capitulos.js" defer></script>
+  <script src="viagem.js" defer></script><script src="computador.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="guia-rapido.html">Abrir versão em texto</a>
+<noscript><div class="sem-script">As aulas também têm uma <a href="guia-rapido.html">versão em texto com valores e contato</a>.</div></noscript>
+<div class="console">
+  <header class="top">
+    <a class="brand return-offer" href="index.html" aria-label="Voltar à proposta das aulas" title="Voltar à proposta das aulas"><span class="brand-compass" data-icon="rose" aria-hidden="true"></span><div><strong>BEST</strong><span>ATLAS DO INGLÊS</span></div></a>
+    <nav class="modes" aria-label="Escolha a experiência">
+      <button type="button" data-mode-choice="jornada" aria-pressed="true"><i data-icon="mountain"></i>Jornada RPG</button>
+      <button type="button" data-mode-choice="computador" aria-pressed="false"><i data-icon="screen"></i>Computador</button>
+      <button type="button" data-mode-choice="cyberpunk" aria-pressed="false"><i data-icon="pulse"></i>Cyberpunk</button>
+    </nav>
+    <button class="journal-trigger" type="button" data-open="diario" aria-label="Abrir diário de viagem"><i data-icon="book"></i><span>Diário</span></button>
+  </header>
+  <main class="world" id="mundo" aria-label="Atlas do Inglês">
+    <div id="travel" tabindex="0" role="region" aria-label="Caminho. Role para viajar ou escolha um destino.">
+      <div class="scroll-track"><div class="field-sticky">
+        <div id="board" class="board">
+          <div class="landscape"></div>
+          <svg class="path-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path id="route-shadow" class="route-shadow"/><path id="route-line" class="route-line"/>
+            <path id="route-done" class="route-done" pathLength="1"/>
+          </svg>
+          <div id="places"></div>
+          <div id="party" class="party" aria-hidden="true"><b class="walker guide"></b><b class="walker learner"></b></div>
+          <div id="signal" class="signal" aria-hidden="true"><b></b></div>
+        </div>
+        <div class="map-shade"></div><div class="mist"></div>
+      </div></div>
+    </div>
+    <div class="world-caption" id="map-caption">
+      <p class="kicker"><span></span><span id="area-label">Mapa da jornada</span></p>
+      <h1 id="world-name">Vale da <em>Retomada</em></h1>
+      <p id="area-sub">Aulas de inglês online com Felipe Diniz</p>
+    </div>
+    <div class="map-compass" aria-hidden="true"><span>N</span><i data-icon="rose"></i></div>
+    <div class="radio-rail" id="radio-rail" hidden>
+      <label for="frequency">Sintonia da cidade <output id="dial-station" for="frequency">Cais</output></label>
+      <input id="frequency" type="range" min="0" max="1000" value="0" aria-label="Sintonizar o percurso na cidade">
+      <button id="broadcast" type="button" aria-pressed="false"><i data-icon="pulse"></i><span>Reproduzir trajeto</span></button>
+    </div>
+    <aside class="dialogue" id="dialogue" aria-label="Conversa com Felipe">
+      <div class="guide-photo"><img src="assets/guia.webp" width="64" height="68" alt=""></div>
+      <div class="utterance"><p class="speaker"><b>Felipe Diniz</b><span id="speaker-role">Seu guia</span></p>
+        <p id="line">Pense em alguém com quem você gostaria de conversar em inglês. Guarde essa ideia para a Oficina de fala. Vamos caminhar juntos?</p>
+        <button type="button" class="talk-action" id="follow"><i data-icon="boot"></i><span>Caminhar com Felipe</span></button>
+      </div>
+    </aside>
+    <div class="travel-tip" id="travel-tip"><i data-icon="mouse"></i><span>Role para caminhar</span></div>
+    <div id="desktop" hidden>
+      <div class="os-wall" aria-hidden="true"></div>
+      <div class="os-launchers" id="launchers" role="group" aria-label="Aplicativos da área de trabalho"></div>
+      <div id="windows" class="window-area"></div>
+      <div class="os-taskbar"><button type="button" class="start" id="os-start"><i data-icon="terminal"></i>Terminal</button><div id="tasks" class="tasks" aria-label="Janelas abertas"></div><span class="os-label">BEST.OS</span></div>
+    </div>
+  </main>
+  <footer class="bottom">
+    <div class="route-status"><span class="route-emblem" data-icon="map"></span><div><small id="status-title">Local atual</small><strong id="location">Início da trilha</strong></div></div>
+    <nav class="quick" aria-label="Acesso direto aos destinos">
+      <a href="#aula" data-open="aula"><i data-icon="chat"></i>Aula</a><a href="#felipe" data-open="felipe"><i data-icon="person"></i>Felipe</a>
+      <a href="#alunos" data-open="alunos"><i data-icon="group"></i>Alunos</a><a href="#loja" data-open="loja"><i data-icon="bag"></i>Loja</a>
+      <a href="#contato" data-open="contato"><i data-icon="mail"></i>Contato</a>
+    </nav>
+    <div class="explored"><span class="pips" id="pips" aria-hidden="true"></span><span id="seen-count">0 de 5 locais</span></div>
+  </footer>
+</div>
+<dialog class="chapter-dialog" id="chapter" aria-labelledby="place-title">
+  <div class="scene-bar"><span class="chapter-mark" id="place-strap"></span><button class="close-place" id="close-place" type="button" aria-label="Fechar e voltar ao mundo"><i data-icon="close"></i></button></div>
+  <div id="chapter-content" class="chapter-content"></div>
+</dialog>
+<div class="sr-only" role="status" id="announcer"></div>
+</body>
+</html>

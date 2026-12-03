@@ -7,6 +7,16 @@
   const oldModes={pixel:'jornada',orbital:'cyberpunk',terminal:'computador'};
   let restoreTarget=null, ticket=0, ready=false;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const entryParams = new URLSearchParams(location.search);
+  const proposedFrequency = Number(entryParams.get('aulas'));
+  if ([1, 2, 3].includes(proposedFrequency)) state.frequency = proposedFrequency;
+  const proposalLink = $('.return-offer');
+  const proposalUrl = new URL('index.html', location.href);
+  for (const key of ['nome', 'aulas']) {
+    if (entryParams.has(key)) proposalUrl.searchParams.set(key, entryParams.get(key));
+  }
+  proposalLink.href = proposalUrl.href;
+
   $$('[data-icon]').forEach(e=>{e.innerHTML=icon(e.dataset.icon);e.setAttribute('aria-hidden','true');});
   function address(id='',push=false){
     if(location.protocol==='file:')return;

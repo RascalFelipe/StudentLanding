@@ -8,13 +8,18 @@ Atualizado em 3 de dezembro de 2026. As escolhas de direção pertencem a esta p
 | --- | --- | --- |
 | 03/12/2026 | A página das aulas deve ter sensação de jogo, com microinterações e animações, e comunicar rapidamente o essencial. | Oferta e próxima ação aparecem na abertura. O visitante controla o ritmo da leitura. |
 | 03/12/2026 | Os depoimentos devem lembrar uma tela de seleção de personagens. | A área de prova social tem uma galeria de perfis selecionáveis. O visitante escolhe de quem quer ler o relato. |
-| 03/12/2026 | O primeiro público é quem já tentou estudar inglês, sente que aprendeu pouco ou vive recomeçando. | A abertura reconhece a experiência anterior e oferece uma conversa com uma pista opcional. |
+| 03/12/2026 | O primeiro público é quem já tentou estudar inglês, sente que aprendeu pouco ou vive recomeçando. | A abertura reconhece a experiência anterior. Na oficina, o visitante experimenta uma conversa e pode pedir uma pista. |
 | 03/12/2026 | A página deve fluir como uma experiência contínua. | A escolha de conversa prepara a prática, apresenta uma ficha relacionada e chega à mensagem de contato. Preço e contato têm atalhos. |
 | 03/12/2026 | Felipe acompanha o aluno durante a jornada de inglês. | No mapa os dois viajantes andam juntos. Na oficina Felipe dá uma pista e reage à escolha. |
 | 03/12/2026 | Cada direção deve ter uma forma própria de interação. | Jornada com caminho, computador com aplicativos operáveis e cidade cyberpunk com sintonia e movimento contínuo. |
 | 03/12/2026 | O preço deve funcionar como loja e o professor aparece como ficha de personagem. | A loja permite examinar e equipar um passe. A ficha reúne retrato ilustrado, experiência e abordagem. |
+| 03/12/2026 | A proposta vem antes da jornada. Quem ensina é Felipe, e sua motivação é despertar no aluno o prazer de aprender. | A primeira tela explica quem, por quê, como e quanto. Mostra aulas online individuais e em grupo, seus preços e uma entrada para a jornada. |
 
 O guia-mãe registra essas decisões em **4.5 · Página de alunos**.
+
+## Em teste na abertura
+
+DLC é um nome de trabalho. O visitante pode comparar Diniz Language Club, Diniz Language Classes, Diniz Language Corp. e Diniz Language Cia. Club aparece primeiro. O gancho “Quer economizar tempo?” e as mensalidades de referência são materiais do protótipo. A direção de arte desta tela será escolhida em outra rodada.
 
 ## Direção de referência
 

@@ -32,7 +32,7 @@ window.Atlas = (() => {
     return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">'+(drawings[name] || '')+'</svg>';
   }
   const locations = [
-    {id:'inicio', map:'Início da trilha', city:'Cais de partida', icon:'compass', xy:[.30,.927], at:0, line:'Já tentou aprender inglês e sente que vive recomeçando? Venha comigo. Vamos descobrir o que você já consegue dizer.', action:'Caminhar com Felipe'},
+    {id:'inicio', map:'Início da trilha', city:'Cais de partida', icon:'compass', xy:[.30,.927], at:0, line:'Pense em alguém com quem você gostaria de conversar em inglês. Guarde essa ideia para a Oficina de fala. Vamos caminhar juntos?', action:'Caminhar com Felipe'},
     {id:'felipe', map:'Acampamento', city:'Rádio do guia', icon:'fire', xy:[.253,.65], at:.20, line:'Sou Felipe. Antes de traçar a rota, quero conhecer o inglês que você traz. Aqui você pode abrir minha ficha de guia.', action:'Conhecer Felipe'},
     {id:'aula', map:'Oficina de fala', city:'Estação de voz', icon:'chat', xy:[.548,.59], at:.40, line:'Escolha uma conversa que faz falta na sua vida. Eu entro no outro papel e a gente tenta juntos.', action:'Experimentar a aula'},
     {id:'alunos', map:'Guilda dos alunos', city:'Arquivo de vozes', icon:'group', xy:[.692,.52], at:.60, line:'Cada pessoa chega por um caminho. Na guilda, escolha o personagem cujo desafio se parece com o seu.', action:'Escolher um personagem'},
@@ -60,7 +60,7 @@ window.Atlas = (() => {
     {name:'O narrador',goal:'Entrevistas',title:'Contar a própria história',text:'Ele conhece bem o projeto. Precisa organizar a história em inglês para explicar o que fez quando a recrutadora pede um exemplo.'},
     {name:'A exploradora',goal:'Dia a dia',title:'Fazer um pedido',text:'Ela reconhece o que o atendente diz. Um pedido curto e mais uma pergunta ajudam a manter a conversa quando o roteiro muda.'}
   ];
-  const prices={individual:[420,600,1050],grupo:[300,450,620]};
+  const prices=window.OfertaDLC.precos;
   const state={mode:'jornada', topic:'reunioes', replies:{}, hints:{}, profile:0,format:'individual',frequency:1,bag:null,draft:null,seen:new Set(),font:'auto',log:[]};
   const money=n=>'R$ '+n.toLocaleString('pt-BR');
   const rhythm=n=>n===1?'1 vez por semana':n+' vezes por semana';

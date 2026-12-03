@@ -104,3 +104,5 @@
 @media(max-width:46rem){.market-scene{min-height:5.75rem;aspect-ratio:3;background-position:center,72% 48%}.market-scene h2{max-width:61%}}
 .market-scene{width:100%;min-width:0;min-height:0;height:clamp(7rem,15.5vw,10.2rem);aspect-ratio:auto}
 @media(max-width:26rem){.market-scene{height:6rem}.shop-layout{grid-template-columns:1fr}.stock{grid-template-columns:repeat(2,minmax(0,1fr))}.stock-item{align-content:start}.counter .receipt{margin:.5rem 0}.counter .choice-heading{margin-top:.55rem}}
+
+.return-offer{text-decoration:none;color:inherit}
