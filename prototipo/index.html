@@ -2,84 +2,77 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c3028">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <title>Diniz Language Club · Inglês com Felipe Diniz</title>
-  <meta name="description" content="Aulas de inglês online com Felipe Diniz para quem quer retomar os estudos. Conheça a proposta, compare as mensalidades e experimente a jornada.">
+  <meta name="description" content="Conheça a DLC, Felipe Diniz e nossa equipe de professores. Compare as mensalidades das aulas de inglês online, individuais ou em grupo.">
+  <title>DLC</title>
   <link rel="stylesheet" href="abertura.css">
   <script src="oferta.js" defer></script>
   <script src="abertura.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#proposta">Ir para a proposta</a>
-  <div class="opening">
-    <header class="masthead">
-      <div class="signature" aria-label="DLC">
-        <b aria-hidden="true">DLC</b>
-        <span id="nome-completo" lang="en">Diniz Language Club</span>
-      </div>
-      <div class="name-test" data-enhanced hidden>
-        <label for="nome"><span class="long-label">Testar </span>o C de DLC</label>
-        <span class="select-wrap">
-          <select id="nome" aria-label="Testar o C de DLC">
-            <option value="club" lang="en">Club</option>
-            <option value="classes" lang="en">Classes</option>
-            <option value="corp" lang="en">Corp.</option>
-            <option value="cia">Cia.</option>
-          </select>
-        </span>
-      </div>
-    </header>
+  <a class="skip" href="#proposta">Ir para a proposta</a>
+  <main class="folder" id="proposta" tabindex="-1">
+    <div class="tabs">
+      <span class="tab overview"><span class="star" aria-hidden="true">✦</span> Em resumo</span>
+      <a class="tab price-tab" href="#mensalidades">Ver mensalidades</a>
+    </div>
 
-    <main id="proposta" class="proposal" tabindex="-1">
-      <div class="pitch">
-        <p class="subject">Aulas de inglês online</p>
-        <h1>Quer economizar <em>tempo?</em></h1>
-        <p class="lead">Se você sente que vive recomeçando o inglês, vamos aproveitar o que já sabe. A primeira aula parte de uma conversa que você quer ter hoje.</p>
-      </div>
+    <div class="backing">
+      <div class="spread">
+        <div class="page cover">
+          <figure class="plate">
+            <h1>DLC</h1>
+            <img class="engraving" src="assets/travessia.webp"
+              srcset="assets/travessia-compacta.webp 675w, assets/travessia.webp 1200w"
+              sizes="(max-width: 52rem) 92vw, (max-width: 80rem) 45vw, 36rem"
+              alt="Dois viajantes seguem juntos por uma trilha de montanha. A sigla DLC nasce com o sol no horizonte."
+              width="1200" height="800" fetchpriority="high">
+          </figure>
 
-      <div class="brief" aria-label="A proposta das aulas">
-        <dl class="facts">
-          <div>
-            <dt>Quem ensina</dt>
-            <dd>Sou o <strong>Felipe Diniz</strong>, professor de inglês e ex-intérprete.</dd>
-          </div>
-          <div>
-            <dt>Por que eu ensino</dt>
-            <dd>Quero despertar em você o prazer de aprender inglês e a vontade de continuar depois da aula.</dd>
-          </div>
-          <div>
-            <dt>Como funciona</dt>
-            <dd>Aulas ao vivo de <strong>60 minutos</strong>, individuais ou em grupo. Você ensaia uma conversa real, eu dou uma dica e você tenta de novo.</dd>
-          </div>
-        </dl>
+          <figure class="letter">
+            <blockquote>
+              <p class="belief">Acredito que aprender é uma jornada.</p>
+              <p>Quero despertar em você o prazer de aprender inglês ou ajudar a reencontrá-lo, se ele ficou pelo caminho entre um recomeço e outro.</p>
+            </blockquote>
+            <figcaption>
+              <span class="signature">Felipe Diniz</span>
+              <span class="credentials">Fundador da BEST e professor de inglês há mais de 20 anos.</span>
+            </figcaption>
+          </figure>
+        </div>
 
-        <section class="tuition" aria-labelledby="titulo-valores">
-          <div class="tuition-top">
-            <h2 id="titulo-valores">Quanto custa</h2>
-            <span class="select-wrap frequency" data-enhanced hidden>
-              <select id="frequencia" aria-label="Aulas por semana">
-                <option value="1">1 aula por semana</option>
-                <option value="2">2 aulas por semana</option>
-                <option value="3">3 aulas por semana</option>
-              </select>
-            </span>
-            <noscript><span class="frequency-text">1 aula por semana</span></noscript>
+        <section class="page details" aria-labelledby="aulas">
+          <header class="class-heading">
+            <h2 id="aulas">Aulas de inglês</h2>
+            <p class="format">Online e ao vivo <span aria-hidden="true">✦</span> 60 minutos</p>
+          </header>
+
+          <div class="class-copy">
+            <p class="team">Nossa equipe de professores de idiomas está crescendo. O que nos une é o prazer de ensinar.</p>
+            <p>Nas aulas individuais ou em grupo, você pratica conversas que quer ter no trabalho ou no dia a dia.</p>
           </div>
-          <dl class="rates" id="mensalidades" aria-live="polite" aria-atomic="true">
-            <div><dt>Individual</dt><dd><span id="valor-individual">R$ 420</span><small>/mês</small></dd></div>
-            <div><dt>Em grupo</dt><dd><span id="valor-grupo">R$ 300</span><small>/mês</small></dd></div>
-          </dl>
-          <p class="terms">Mensalidades de referência por pessoa.</p>
+
+          <section class="tuition" id="mensalidades" aria-labelledby="precos" tabindex="-1">
+            <h3 id="precos">Mensalidades</h3>
+            <table aria-labelledby="precos" aria-describedby="unidade">
+              <caption id="unidade">Valores de referência por mês, por pessoa.</caption>
+              <thead><tr><th scope="col">Por semana</th><th scope="col">Individual</th><th scope="col">Em grupo</th></tr></thead>
+              <tbody>
+                <tr data-frequency="1"><th scope="row">1 aula</th><td data-format="individual">R$ 420</td><td data-format="grupo">R$ 300</td></tr>
+                <tr data-frequency="2"><th scope="row">2 aulas</th><td data-format="individual">R$ 600</td><td data-format="grupo">R$ 450</td></tr>
+                <tr data-frequency="3"><th scope="row">3 aulas</th><td data-format="individual">R$ 1.050</td><td data-format="grupo">R$ 620</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <div class="entry">
+            <a class="journey-link" id="iniciar" href="jornada.html">Começar a jornada</a>
+          </div>
         </section>
       </div>
-
-      <div class="entry">
-        <a class="start-journey" href="jornada.html" id="iniciar">Começar a jornada</a>
-        <p>Experimente uma conversa comigo.</p>
-      </div>
-    </main>
-  </div>
+    </div>
+  </main>
 </body>
 </html>

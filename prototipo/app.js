@@ -12,8 +12,8 @@
   if ([1, 2, 3].includes(proposedFrequency)) state.frequency = proposedFrequency;
   const proposalLink = $('.return-offer');
   const proposalUrl = new URL('index.html', location.href);
-  for (const key of ['nome', 'aulas']) {
-    if (entryParams.has(key)) proposalUrl.searchParams.set(key, entryParams.get(key));
+  if ([1, 2, 3].includes(proposedFrequency)) {
+    proposalUrl.searchParams.set('aulas', String(proposedFrequency));
   }
   proposalLink.href = proposalUrl.href;
 
@@ -21,7 +21,7 @@
   function address(id='',push=false){
     if(location.protocol==='file:')return;
     const url=new URL(location.href);
-    url.searchParams.delete('arte');url.searchParams.set('mundo',state.mode);url.hash=id;
+    url.searchParams.delete('arte');url.searchParams.delete('nome');url.searchParams.set('mundo',state.mode);url.hash=id;
     if(state.font==='auto')url.searchParams.delete('fonte');else url.searchParams.set('fonte',state.font);
     if(url.href!==location.href)history[push?'pushState':'replaceState']({mundo:state.mode},'',url);
   }

@@ -1,8 +1,10 @@
 # Como se percorre o Atlas
 
-## Da proposta para a jornada
+## Do folder para a jornada
 
-A abertura mostra a proposta e os dois preços de uma aula por semana mesmo com JavaScript desligado. Com JavaScript, os seletores de nome e frequência atualizam o texto no lugar e a combinação fica no endereço. **Começar a jornada** abre o Atlas e preenche a frequência da loja. O visitante equipa o passe quando escolhe guardá-lo na mochila. A marca no canto do Atlas permite voltar à proposta.
+As duas faces do folder aparecem abertas lado a lado no desktop. No celular, a gravura e a carta de Felipe vêm antes dos detalhes e da tabela. A aba **Ver mensalidades** leva direto à comparação. As três frequências e os dois formatos continuam legíveis quando o JavaScript está desligado.
+
+**Começar a jornada** abre o Atlas. A pessoa pode então escolher a frequência e equipar um passe na loja. Endereços de visitas anteriores com frequência ou destino continuam funcionando. A marca do Atlas traz a pessoa de volta ao folder.
 
 ## Três comportamentos para os mesmos destinos
 

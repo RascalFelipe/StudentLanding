@@ -1,12 +1,12 @@
-# Aulas de inglês com Felipe Diniz · Protótipo DLC
+# DLC
 
 Protótipo para quem já estudou inglês e sente que vive recomeçando. Felipe acompanha o visitante enquanto ele experimenta uma conversa, encontra outros viajantes e escolhe um ritmo de aulas.
 
-## A proposta em uma tela
+## O folder de apresentação
 
-A [abertura](prototipo/index.html) apresenta Felipe, seu motivo para ensinar, o formato das aulas e as mensalidades. A frequência alterna entre uma, duas e três aulas por semana e atualiza os dois formatos lado a lado. **Começar a jornada** leva ao [Atlas](prototipo/jornada.html) e leva a frequência escolhida para a loja.
+A [abertura](prototipo/index.html) mostra dois viajantes em uma gravura com a sigla DLC. No folder aberto, Felipe conta por que ensina, apresenta suas credenciais e a equipe de professores de idiomas. O visitante vê os dois formatos de aula e as seis mensalidades em uma tabela. **Ver mensalidades** leva direto à comparação, inclusive na tela estreita. **Começar a jornada** abre o [Atlas](prototipo/jornada.html).
 
-O controle **Testar o C de DLC** permite experimentar Club, Classes, Corp. e Cia. Club é o ponto de partida do teste. Para revisar uma combinação, abra a página com parâmetros como `?nome=classes&aulas=2`. O nome e a direção de arte da abertura seguem em estudo.
+O nome por extenso será revelado em outra etapa. A tabela identifica as mensalidades de referência por pessoa para uma, duas ou três aulas semanais. Todos os valores ficam disponíveis com JavaScript desligado.
 
 ## Experimente os mundos
 

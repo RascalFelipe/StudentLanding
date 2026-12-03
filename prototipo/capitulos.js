@@ -6,7 +6,7 @@ window.AtlasChapters = (() => {
   function guide(){
     return `<div class="character-sheet">
       <div class="character-art"><img src="assets/guia.webp" alt="Avatar ilustrado do guia, de casaco azul e lenço dourado."><span>Guia da jornada</span></div>
-      <div class="sheet-text"><p class="eyebrow">Ficha de personagem</p><h2 data-title>Felipe Diniz</h2><p class="subtitle">Professor de inglês · ex-intérprete</p>
+      <div class="sheet-text"><p class="eyebrow">Ficha de personagem</p><h2 data-title>Felipe Diniz</h2><p class="subtitle">Fundador da BEST · Professor de inglês há mais de 20 anos</p>
       <p>Eu também gosto de aprender explorando. Na sua primeira tentativa, eu escuto como você resolve a conversa. A próxima rodada parte do que você conseguiu fazer.</p>
       <dl class="attributes"><div><dt>Especialidade</dt><dd>Inglês para o trabalho e o dia a dia</dd></div><div><dt>Formação</dt><dd>Desenvolvimento de Jogos</dd></div><div><dt>Como te acompanho</dt><dd>Aulas online ao vivo e feedback em cada tarefa</dd></div></dl>
       ${call('Ir à oficina com Felipe','aula','chat')}</div></div>`;
@@ -33,7 +33,7 @@ window.AtlasChapters = (() => {
   function shop(){
     const item=state.format, times=state.frequency, selected=state.bag?.format===item && state.bag.frequency===times;
     return `<div class="shop"><div class="market-scene"><p class="eyebrow">Mercado da jornada</p><h2 data-title>Loja de aulas</h2></div><p class="shop-intro">Examine os passes no balcão. Qual deles você levaria para a conversa com Felipe?</p>
-    <div class="shop-layout"><div class="stock" role="group" aria-label="Prateleira de passes">${['individual','grupo'].map(k=>`<button class="stock-item ${k}" data-item="${k}" aria-pressed="${item===k}"><span class="pass-art" aria-hidden="true">${icon(k==='individual'?'compass':'group')}</span><span>Passe ${k==='individual'?'individual':'em grupo'}<small>${k==='individual'?'Só você e Felipe':'Prática com colegas'}</small></span></button>`).join('')}</div>
+    <div class="shop-layout"><div class="stock" role="group" aria-label="Prateleira de passes">${['individual','grupo'].map(k=>`<button class="stock-item ${k}" data-item="${k}" aria-pressed="${item===k}"><span class="pass-art" aria-hidden="true">${icon(k==='individual'?'compass':'group')}</span><span>Passe ${k==='individual'?'individual':'em grupo'}<small>${k==='individual'?'Você e seu professor':'Prática com colegas'}</small></span></button>`).join('')}</div>
     <div class="counter"><p class="eyebrow">Balcão de aulas</p><h3>${formatName(item)}</h3><p class="muted">Aulas online de 60 minutos.</p><p class="choice-heading">Encontros por semana</p><div class="pills" role="group" aria-label="Frequência semanal">${[1,2,3].map(n=>`<button data-freq="${n}" aria-pressed="${times===n}">${n}×</button>`).join('')}</div>
     <p class="receipt"><strong>${money(prices[item][times-1])}</strong> <span>/ mês por pessoa</span></p>
     <button class="act" data-equip>${icon(selected?'check':'bag')}${selected?'Guardado na mochila':'Guardar na mochila'}</button></div></div>

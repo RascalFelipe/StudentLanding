@@ -14,16 +14,18 @@ Atualizado em 3 de dezembro de 2026. As escolhas de direção pertencem a esta p
 | 03/12/2026 | Cada direção deve ter uma forma própria de interação. | Jornada com caminho, computador com aplicativos operáveis e cidade cyberpunk com sintonia e movimento contínuo. |
 | 03/12/2026 | O preço deve funcionar como loja e o professor aparece como ficha de personagem. | A loja permite examinar e equipar um passe. A ficha reúne retrato ilustrado, experiência e abordagem. |
 | 03/12/2026 | A proposta vem antes da jornada. Quem ensina é Felipe, e sua motivação é despertar no aluno o prazer de aprender. | A primeira tela explica quem, por quê, como e quanto. Mostra aulas online individuais e em grupo, seus preços e uma entrada para a jornada. |
+| 03/12/2026 | Usar somente DLC como título e guardar o nome por extenso para uma revelação posterior. | A sigla está integrada à gravura do folder. A aba de apresentação diz “Em resumo”. |
+| 03/12/2026 | Mostrar a jornada de aprender, a motivação dos professores e todos os preços de relance. | O folder apresenta Felipe como fundador da BEST e professor há mais de 20 anos, a equipe em crescimento e uma tabela com seis valores. |
 
 O guia-mãe registra essas decisões em **4.5 · Página de alunos**.
 
-## Em teste na abertura
+## Tratamento do folder em teste
 
-DLC é um nome de trabalho. O visitante pode comparar Diniz Language Club, Diniz Language Classes, Diniz Language Corp. e Diniz Language Cia. Club aparece primeiro. O gancho “Quer economizar tempo?” e as mensalidades de referência são materiais do protótipo. A direção de arte desta tela será escolhida em outra rodada.
+As referências enviadas por Felipe mostram paisagens em gravura, papel claro, iniciais ornamentadas e pequenos acentos de cor. O protótipo usa dois viajantes, um sol nascente e uma dobra central. A gravura é original desta prévia. A finalização da arte e a confirmação comercial dos valores seguem abertas.
 
 ## Direção de referência
 
-Felipe indicou preferência pela estética cyberpunk de telas de computador. O guia-mãe fornece o grafite `#1B191A`, o dourado `#FFBD59`, o texto `#F2F4F5`, os tons auxiliares e a família Chakra Petch. Aplicar esse repertório como um terminal âmbar com retratos ilustrados é a proposta visual inicial. O desenho dos retratos, a composição da abertura e o tratamento das molduras podem evoluir.
+Felipe indicou preferência pela estética cyberpunk de telas de computador. O guia-mãe fornece o grafite `#1B191A`, o dourado `#FFBD59`, o texto `#F2F4F5`, os tons auxiliares e a família Chakra Petch. Aplicar esse repertório como um terminal âmbar com retratos ilustrados é a proposta visual inicial. O desenho dos retratos e o tratamento das molduras dos mundos podem evoluir.
 
 | Referência examinada | O que aproveitar |
 | --- | --- |
