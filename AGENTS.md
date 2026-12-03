@@ -2,10 +2,11 @@
 
 ## Público e objetivo
 
-Escreva para a pessoa que cogita fazer aulas de inglês com Felipe Diniz. Use português brasileiro na interface e reserve o inglês para situações de aula. Explique o serviço também a quem está começando e a quem nunca jogou RPG. Facilite descobrir o formato, chegar aos valores e dar o próximo passo.
+Comece por quem já tentou aprender inglês, sente que pouco ficou ou volta sempre ao básico. Reconheça o esforço anterior e ofereça uma situação simples para experimentar as aulas de Felipe Diniz. Use português brasileiro na interface e reserve o inglês para situações de aula. Explique o serviço também a quem está começando e a quem nunca jogou RPG. Facilite descobrir o formato, chegar aos valores e dar o próximo passo.
 
 ## Referências de trabalho
 
+- Para a experiência atual, abra [o protótipo](prototipo/index.html). Preserve a escolha da conversa entre as etapas. Preço e contato continuam acessíveis diretamente. A barra de comparação de arte e fontes pertence ao protótipo.
 - Consulte [as decisões](docs/decisoes.md) primeiro. Cada entrada indica se veio do briefing, do guia de marca ou de uma proposta.
 - Abra [o guia visual](docs/guia-visual.html) no navegador para conferir cor, tipografia, movimento e seleção por teclado. O HTML é editável e autônomo.
 - Use [o fluxo](docs/fluxo-e-conteudo.md) para textos e prioridades e [as interações](docs/interacoes.md) para componentes e alternativas técnicas.
@@ -18,7 +19,7 @@ Quando Felipe fechar uma decisão, registre a data, o que foi decidido e onde se
 ## Conteúdo e implementação
 
 - Escreva títulos que informem o que o estudante encontrará. Na navegação, prefira palavras como **Aulas**, **Depoimentos** e **Valores**. Use o vocabulário de jogo na apresentação visual e nas interações.
-- Mantenha a oferta e o contato legíveis no primeiro quadro. Use links normais para as seções. A pessoa pode ir direto ao preço, voltar pelo navegador e ler no próprio ritmo.
+- Integre a apresentação, a aula, a prova social e a ação de contato a um percurso visual contínuo. A abertura identifica o professor, oferece uma conversa e dá acesso aos valores e ao contato. Use âncoras nativas para os destinos. A pessoa pode ir direto ao preço, voltar pelo navegador e ler no próprio ritmo.
 - Para depoimentos públicos, use a fala aprovada, a atribuição combinada e o retrato ou avatar autorizado. Os personagens e cenários do guia são amostras de interface. Guarde contatos privados e comprovantes de autorização fora deste repositório público.
 - Confirme preço, unidade de cobrança, condições e destino do contato com Felipe antes de usá-los como oferta pública. Cuide para que os links de valores e contato continuem funcionando com o JavaScript desligado.
 - Reaproveite os tokens de cor, contorno, texto e movimento do guia. Reserve o dourado preenchido para a ação principal da área e mostre seleção também por forma ou texto.

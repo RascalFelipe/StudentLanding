@@ -1,6 +1,6 @@
 # Componentes e movimento
 
-O destaque interativo é o seletor de depoimentos. A moldura âmbar, o foco e o encaixe dos painéis dão continuidade visual ao restante da página. Os tempos abaixo são propostas para testar, alinhadas à regra geral de até 250 ms do guia-mãe. O guia visual já permite experimentar a troca de perfil com CSS e JavaScript nativo.
+O protótipo usa uma linha de leitura contínua e leva a situação escolhida até o contato. A barra de comparação troca arte e tipografia no lugar, com endereços HTTP que guardam a combinação. O destaque interativo é o seletor de depoimentos. A moldura âmbar, o foco e o encaixe dos painéis dão continuidade visual ao restante da página. Os tempos abaixo são propostas para testar, alinhadas à regra geral de até 250 ms do guia-mãe. O guia visual já permite experimentar a troca de perfil com CSS e JavaScript nativo.
 
 ## Comportamentos propostos
 
@@ -9,7 +9,7 @@ O destaque interativo é o seletor de depoimentos. A moldura âmbar, o foco e o 
 | Ação principal e link de preço | Ao apontar, a borda ganha contraste. Ao pressionar, o botão responde em cerca de 100 ms. O clique segue o link imediatamente. | Foco de 2 px com folga. Alvo de 44 px proposto. Os rótulos explicam o destino. |
 | Navegação por seção | Links para âncoras. Ao cruzar uma seção, o marcador passa ao título atual. | Expor a seção com `aria-current="location"`, testar o histórico e ajustar `scroll-margin` se houver cabeçalho fixo. |
 | Amostra de aula | A situação e a tarefa ficam abertas. **Ver uma resposta em inglês** revela uma fala possível e uma observação de Felipe. | Usar `details` e `summary`. A amostra e o controle funcionam sem JavaScript. |
-| Seletor de depoimentos | Ao tocar ou clicar, a moldura muda no mesmo instante e a nova ficha entra em cerca de 180 ms. O retrato, o nome e o texto mudam juntos. | Abas horizontais com setas, Home e End. Tab leva ao painel e segue pela página. A primeira ficha vem aberta. Na preferência reduzida, trocar diretamente. |
+| Seletor de depoimentos | Ao tocar ou clicar, a moldura muda no mesmo instante e a nova ficha entra em cerca de 180 ms. O retrato, o nome e o texto mudam juntos. | Abas verticais no desktop e horizontais no celular. As setas acompanham a orientação, com Home e End para os extremos. Tab leva ao painel e segue pela página. A primeira ficha vem aberta. Na preferência reduzida, trocar diretamente. |
 | Valores | Comparação em colunas no desktop e blocos empilhados no celular. Mostrar a frequência ao lado do preço e a unidade de cobrança em cada opção. | Leitura completa sem carrossel, animação de contagem ou gestos laterais. |
 | Dúvidas | O título de cada pergunta abre a resposta por ação da pessoa. | O controle nativo comunica o estado. Os links do rodapé continuam acessíveis com a resposta aberta. |
 

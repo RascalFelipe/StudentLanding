@@ -8,6 +8,8 @@ Atualizado em 3 de dezembro de 2026. As escolhas de direção pertencem a esta p
 | --- | --- | --- |
 | 03/12/2026 | A página das aulas deve ter sensação de jogo, com microinterações e animações, e comunicar rapidamente o essencial. | Oferta e próxima ação aparecem na abertura. O visitante controla o ritmo da leitura. |
 | 03/12/2026 | Os depoimentos devem lembrar uma tela de seleção de personagens. | A área de prova social tem uma galeria de perfis selecionáveis. O visitante escolhe de quem quer ler o relato. |
+| 03/12/2026 | O primeiro público é quem já tentou estudar inglês, sente que aprendeu pouco ou vive recomeçando. | A abertura reconhece a experiência anterior e oferece uma conversa com uma pista opcional. |
+| 03/12/2026 | A página deve fluir como uma experiência contínua. | A escolha de conversa prepara a prática, apresenta uma ficha relacionada e chega à mensagem de contato. Preço e contato têm atalhos. |
 
 O guia-mãe registra essas decisões em **4.5 · Página de alunos**.
 
@@ -30,10 +32,20 @@ Felipe indicou preferência pela estética cyberpunk de telas de computador. O g
 
 | Proposta | Como decidir |
 | --- | --- |
-| Ordem de conteúdo e linguagem da abertura | Mostrar a primeira tela a alguém que procura aulas e conferir se consegue explicar a oferta, identificar o professor e achar valores e contato. |
+| Linguagem e ritmo da experiência de retomada | Mostrar a abertura a quem já tentou aprender. Perguntar se reconheceu sua situação e se conseguiu entrar em uma conversa ou achar valores e contato. |
 | Personagem acompanha a rolagem | Comparar um trecho com avatar e o mesmo trecho apenas com marcos. Observar se o personagem ajuda a reconhecer a seção e se sobra espaço no celular. |
 | As seções abrem como telas de RPG | Comparar a troca local de painel com uma seção contínua, inclusive ao chegar por link direto e usar Voltar. |
 | Expor o investimento na abertura | Começar com o atalho **Ver valores**. Avaliar uma faixa de preço quando o menor valor, o formato e a unidade de cobrança estiverem confirmados. |
 | Biblioteca ou framework de produção | Escolher quando o primeiro protótipo revelar qual interação requer uma dependência. |
+
+## Comparação disponível no protótipo
+
+| Direção em teste | Imagem e geometria | Tipografia sugerida |
+| --- | --- | --- |
+| Terminal âmbar | Computador de mesa e janelas com linhas retas. | Chakra Petch nos títulos. |
+| Mapa orbital | Horizonte planetário, órbitas e retratos circulares. | Space Grotesk nos títulos. |
+| Trilha em pixel art | Caminho costeiro ao entardecer, marcadores e caixas de diálogo quadradas. | Pixelify Sans nos títulos. |
+
+Atkinson Hyperlegible compõe o corpo nas três propostas. É possível fixar uma fonte e alternar a arte sem perder o contexto. Paleta, fonte de títulos e presença de um personagem em movimento seguem como explorações.
 
 Para novas entradas, registre a data da decisão, a formulação de Felipe, o efeito na página e as referências atualizadas.

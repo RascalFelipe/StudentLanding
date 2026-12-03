@@ -1,32 +1,27 @@
 # O que uma pessoa precisa saber antes de marcar uma aula
 
-**Proposta para discussão.** A leitura sugerida começa com uma situação reconhecível, mostra como ela vira aula, apresenta alunos e chega à escolha de formato. Quem já conhece Felipe pode ir da abertura diretamente ao contato ou aos valores.
+**Público confirmado.** A página fala primeiro com quem já tentou aprender inglês e sente que pouco ficou, trava ao falar ou vive voltando para o básico. Uma situação útil no presente dá continuidade ao esforço que essa pessoa já fez.
 
 ## O primeiro quadro
 
-Esta é uma redação inicial para o público brasileiro.
-
-> **Inglês para reuniões, entrevistas e conversas do dia a dia.**
+> **Retome seu inglês de onde parou.**
 >
-> Aulas de inglês online e ao vivo com Felipe Diniz, do iniciante ao avançado. Você pratica situações que precisa resolver em inglês, individualmente ou em grupo.
+> Já estudou inglês, mas trava na hora de falar ou acaba voltando ao básico? Escolha uma conversa que gostaria de ter hoje.
 
-**Conversar com Felipe** é a proposta de ação principal. **Ver valores** leva a uma âncora na própria página. Use o título, a descrição e os dois links antes da ilustração na ordem de leitura do celular. A página começa com a oferta já escrita. A pessoa pode agir mesmo enquanto a arte carrega.
+O professor e o formato online aparecem antes das escolhas. A abertura oferece reunião, entrevista e dia a dia. Há atalhos para valores e para o contato. A pessoa também pode simplesmente descer a página e acompanhar a primeira conversa.
 
-Em uma tela larga, uma pequena janela ao lado da chamada pode trazer a primeira fala de uma situação realista. Por exemplo, “Can you send it by Thursday?” seguida da tarefa **Propor um novo prazo**. No celular, essa janela vem logo abaixo dos dois links e dá início à amostra da aula. O título e os botões já permitem entender e contratar o serviço.
+## Um percurso contínuo
 
-## Ordem proposta
-
-| Seção e atalho | O que entra na página | Decisão de hierarquia |
+| Momento no protótipo | O que acontece | O que segue com a pessoa |
 | --- | --- | --- |
-| **Aulas** · `#aulas` | O que se estuda, com quem, para quais níveis, online, ao vivo e em quais formatos. Contato e valores à vista. | Uma frase de identificação com o professor basta para começar. |
-| **Uma aula por dentro** · `#na-pratica` | Uma situação completa aberta por padrão. Reunião, entrevista e cotidiano podem dar acesso a outros exemplos. | Quem está aprendendo consegue experimentar uma pequena parte da aula antes de encontrar termos pedagógicos. |
-| **Depoimentos** · `#depoimentos` | Um relato real já aberto e outros perfis selecionáveis. Cada ficha traz uma fala curta e a situação a que ela se refere. | Prova social logo depois da amostra. A pessoa consegue ler o primeiro relato sem tocar na galeria. |
-| **Formatos e valores** · `#valores` | Individual e grupo lado a lado, com duração, frequência e mensalidade. Esclarecer a unidade por pessoa nas turmas. Repetir a ação de contato. | Um visitante que compara preços pode chegar aqui em um toque desde a abertura. |
-| **Como você aprende** · `#metodo` | Como Felipe escolhe tarefas, transforma uma delas em projeto quando fizer sentido, dá devolutiva e retoma pontos na aula seguinte. | A amostra já apresentou o método em ação. A explicação atende a quem deseja entender o acompanhamento. |
-| **Com quem você aprende** · `#professor` | Foto autorizada e bio curta. Ligar a experiência com inglês profissional a algo que o aluno fará na aula. | Trazer a experiência como intérprete ou a formação em desenvolvimento de jogos quando ajudarem a explicar uma escolha didática. |
-| **Dúvidas e contato** · `#duvidas` e `#contato` | Respostas sobre nível inicial, horários, formato e primeiro contato. Fechar com o mesmo convite da abertura. | Informar o que acontece depois do clique. Cada resposta pode abrir individualmente. |
+| Abertura | Escolhe uma situação que gostaria de enfrentar em inglês. | Situação selecionada. |
+| Dentro da aula | Lê uma fala, pode pedir uma pista e escolhe uma intenção de resposta. O exemplo muda conforme a intenção. | Uma fala prática e o contexto em que ela faz sentido. |
+| Método e professor | Uma observação de Felipe vem logo depois da tentativa. | A pessoa entende como Felipe usa a tentativa para adaptar a próxima rodada. |
+| Seleção de personagens | O primeiro retrato acompanha o assunto da aula. A pessoa pode explorar outros sem mudar seu próprio objetivo. | A área está preparada para relatos autorizados. A prévia indica os perfis ilustrativos. |
+| Ritmo e mensalidade | Experimenta formato e frequência e vê o valor correspondente. | Formato, frequência e objetivo entram no rascunho de contato. |
+| Conversa com Felipe | Edita e copia a mensagem já contextualizada. | O texto fica com a pessoa. O canal de envio será definido antes da versão pública. |
 
-Para o cabeçalho, testar **Aulas · Depoimentos · Valores** e a ação principal. Todos os títulos continuam presentes na leitura vertical. A navegação móvel pode ser compacta, com o atalho de preço preservado na abertura.
+A mesma margem e o marcador de leitura unem as partes. O atalho direto para valores ou contato funciona a qualquer momento. A biografia entra num comentário ao lado da aula. Informações administrativas adicionais podem entrar quando forem relevantes para a decisão de quem está lendo.
 
 ## Uma amostra que explica a metodologia
 
