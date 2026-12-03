@@ -1,22 +1,27 @@
-# BEST · Aulas de inglês com Felipe Diniz
+# Atlas do Inglês · BEST com Felipe Diniz
 
-Projeto da página de captação de alunos para as aulas de inglês da BEST. A página fala primeiro com quem já tentou aprender inglês e sente que vive recomeçando.
+Protótipo para quem já estudou inglês e sente que vive recomeçando. Felipe acompanha o visitante enquanto ele experimenta uma conversa, encontra outros viajantes e escolhe um ritmo de aulas.
 
-## Experimente a página
+## Experimente os mundos
 
-Abra [o protótipo](prototipo/index.html) a partir de uma cópia local deste repositório. Para testar por HTTP, sirva a pasta `prototipo` com `python -m http.server --directory prototipo`. A página usa HTML, CSS, JavaScript e recursos locais.
+Abra a [prévia privada](https://best-ingles-retomada-visual.felipe-sa-diniz1.chatgpt.site) com a conta proprietária ou sirva a pasta `prototipo` com `python -m http.server --directory prototipo`. O protótipo e a [leitura em texto](prototipo/guia-rapido.html) usam arquivos locais.
 
-Escolha uma conversa e experimente uma resposta. O tema escolhido acompanha o visitante até a mensagem editável para Felipe. A barra **Visual da prévia** alterna entre Terminal, Órbita e Pixel. **Fontes** compara as três famílias dos títulos na mesma arte. Os parâmetros `arte=terminal|orbital|pixel` e `fonte=chakra|space|pixelify` permitem compartilhar uma combinação em um endereço HTTP servido. Preços são referências de demonstração e os perfis são ilustrativos.
-
-## Guia de estilo
-
-Baixe e abra [o guia visual](docs/guia-visual.html) em um navegador. O arquivo funciona sozinho, inclusive offline. Experimente os três perfis com o mouse, o toque ou as setas do teclado. As ilustrações representam situações de design.
-
-| Arquivo | O que você encontra |
+| Mundo | Ação do visitante |
 | --- | --- |
-| [Fluxo e conteúdo](docs/fluxo-e-conteudo.md) | Ordem de leitura, exemplos de texto em português, atalhos para valores e informações a confirmar antes da publicação. |
-| [Interações e tecnologia](docs/interacoes.md) | Comportamento dos componentes, opções de bibliotecas e dois experimentos de rolagem. |
-| [Decisões](docs/decisoes.md) | Escolhas de Felipe, recomendações em discussão e referências de origem. |
-| [Instruções do projeto](AGENTS.md) | Como contribuir e manter as decisões de marca sincronizadas. |
+| Jornada RPG | Role nos dois sentidos para mover os dois viajantes pela trilha pintada. Clique em um lugar para chegar e entrar. |
+| Computador | Abra os aplicativos, mova as janelas pela barra de título e use minimizar, maximizar e restaurar. Digite `ajuda` no terminal para ver os comandos. |
+| Cyberpunk | Sintonize a cidade com rolagem ou com o controle de frequência. **Reproduzir trajeto** percorre a próxima transmissão. O mesmo controle pausa a viagem. |
 
-A escolha visual e a tipografia pública continuam em avaliação. O protótipo prepara uma mensagem local para cópia enquanto o canal de contato é definido.
+Os destinos são Felipe, aula, alunos, loja e contato. Os atalhos funcionam desde a abertura. A loja equipa um passe na mochila. A mensagem reúne o tema da prática e o passe equipado, aceita edição e pode ser copiada. Os perfis de alunos são ilustrativos e os valores são referências da prévia.
+
+Os links aceitam `?mundo=jornada|computador|cyberpunk` e os destinos `#felipe`, `#aula`, `#alunos`, `#loja` e `#contato`. As escolhas duram durante a visita e atravessam as trocas de mundo. Consulte **Diário → Tipografia da prévia** para experimentar os títulos.
+
+## Guias do projeto
+
+| Arquivo | Uso |
+| --- | --- |
+| [Guia visual](docs/guia-visual.html) | Identidade-base da BEST, aplicação aos três mundos e amostra de personagens. |
+| [Fluxo e conteúdo](docs/fluxo-e-conteudo.md) | Público, destinos, atividade de inglês e oferta. |
+| [Interações](docs/interacoes.md) | Viagem, computador, sintonia, redução de movimento e tecnologia. |
+| [Decisões](docs/decisoes.md) | Decisões de Felipe, referências de design e escolhas ainda em teste. |
+| [Instruções](AGENTS.md) | Como manter o projeto e o guia-mãe em sincronia. |

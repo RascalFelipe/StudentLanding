@@ -6,7 +6,7 @@ Comece por quem já tentou aprender inglês, sente que pouco ficou ou volta semp
 
 ## Referências de trabalho
 
-- Para a experiência atual, abra [o protótipo](prototipo/index.html). Preserve a escolha da conversa entre as etapas. Preço e contato continuam acessíveis diretamente. A barra de comparação de arte e fontes pertence ao protótipo.
+- Para a experiência atual, abra [o protótipo](prototipo/index.html). Preserve a escolha da conversa entre as etapas. Preço e contato continuam acessíveis diretamente. Os três mundos e a comparação de tipografia no diário pertencem ao protótipo.
 - Consulte [as decisões](docs/decisoes.md) primeiro. Cada entrada indica se veio do briefing, do guia de marca ou de uma proposta.
 - Abra [o guia visual](docs/guia-visual.html) no navegador para conferir cor, tipografia, movimento e seleção por teclado. O HTML é editável e autônomo.
 - Use [o fluxo](docs/fluxo-e-conteudo.md) para textos e prioridades e [as interações](docs/interacoes.md) para componentes e alternativas técnicas.
@@ -18,9 +18,9 @@ Quando Felipe fechar uma decisão, registre a data, o que foi decidido e onde se
 
 ## Conteúdo e implementação
 
-- Escreva títulos que informem o que o estudante encontrará. Na navegação, prefira palavras como **Aulas**, **Depoimentos** e **Valores**. Use o vocabulário de jogo na apresentação visual e nas interações.
-- Integre a apresentação, a aula, a prova social e a ação de contato a um percurso visual contínuo. A abertura identifica o professor, oferece uma conversa e dá acesso aos valores e ao contato. Use âncoras nativas para os destinos. A pessoa pode ir direto ao preço, voltar pelo navegador e ler no próprio ritmo.
+- Escreva títulos que informem o que o estudante encontrará. Na navegação, use **Aula**, **Felipe**, **Alunos**, **Loja** e **Contato**. O mapa, os aplicativos e as transmissões devem responder a ações próprias do mundo.
+- Integre a apresentação, a aula, a prova social e a ação de contato a um percurso visual contínuo. A abertura identifica o professor e o curso. Felipe percorre a trilha com o visitante. A biografia é uma ficha de personagem, os depoimentos formam uma seleção e os valores estão na loja. Preserve endereços diretos, o histórico do navegador, a rolagem natural e a leitura em texto.
 - Para depoimentos públicos, use a fala aprovada, a atribuição combinada e o retrato ou avatar autorizado. Os personagens e cenários do guia são amostras de interface. Guarde contatos privados e comprovantes de autorização fora deste repositório público.
-- Confirme preço, unidade de cobrança, condições e destino do contato com Felipe antes de usá-los como oferta pública. Cuide para que os links de valores e contato continuem funcionando com o JavaScript desligado.
+- Confirme preço, unidade de cobrança, condições e destino do contato com Felipe antes de usá-los como oferta pública. Ofereça a leitura em texto de valores e contato, inclusive com o JavaScript desligado.
 - Reaproveite os tokens de cor, contorno, texto e movimento do guia. Reserve o dourado preenchido para a ação principal da área e mostre seleção também por forma ou texto.
 - Ao alterar uma interação, confira o caminho por toque e teclado, a preferência por movimento reduzido e a leitura sem animação. Teste a faixa estreita com zoom e verifique se o foco e os links de seção ficam visíveis. Prefira implementar com o navegador enquanto a biblioteca adicional não resolver uma necessidade concreta.

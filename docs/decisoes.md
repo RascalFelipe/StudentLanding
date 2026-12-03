@@ -10,6 +10,9 @@ Atualizado em 3 de dezembro de 2026. As escolhas de direção pertencem a esta p
 | 03/12/2026 | Os depoimentos devem lembrar uma tela de seleção de personagens. | A área de prova social tem uma galeria de perfis selecionáveis. O visitante escolhe de quem quer ler o relato. |
 | 03/12/2026 | O primeiro público é quem já tentou estudar inglês, sente que aprendeu pouco ou vive recomeçando. | A abertura reconhece a experiência anterior e oferece uma conversa com uma pista opcional. |
 | 03/12/2026 | A página deve fluir como uma experiência contínua. | A escolha de conversa prepara a prática, apresenta uma ficha relacionada e chega à mensagem de contato. Preço e contato têm atalhos. |
+| 03/12/2026 | Felipe acompanha o aluno durante a jornada de inglês. | No mapa os dois viajantes andam juntos. Na oficina Felipe dá uma pista e reage à escolha. |
+| 03/12/2026 | Cada direção deve ter uma forma própria de interação. | Jornada com caminho, computador com aplicativos operáveis e cidade cyberpunk com sintonia e movimento contínuo. |
+| 03/12/2026 | O preço deve funcionar como loja e o professor aparece como ficha de personagem. | A loja permite examinar e equipar um passe. A ficha reúne retrato ilustrado, experiência e abordagem. |
 
 O guia-mãe registra essas decisões em **4.5 · Página de alunos**.
 
@@ -28,24 +31,24 @@ Felipe indicou preferência pela estética cyberpunk de telas de computador. O g
 
 [Pasta UI inspiration de Felipe](https://br.pinterest.com/felipediniz7140/ui-inspiration/)
 
-## Propostas em discussão
+## Mundos em comparação
 
-| Proposta | Como decidir |
-| --- | --- |
-| Linguagem e ritmo da experiência de retomada | Mostrar a abertura a quem já tentou aprender. Perguntar se reconheceu sua situação e se conseguiu entrar em uma conversa ou achar valores e contato. |
-| Personagem acompanha a rolagem | Comparar um trecho com avatar e o mesmo trecho apenas com marcos. Observar se o personagem ajuda a reconhecer a seção e se sobra espaço no celular. |
-| As seções abrem como telas de RPG | Comparar a troca local de painel com uma seção contínua, inclusive ao chegar por link direto e usar Voltar. |
-| Expor o investimento na abertura | Começar com o atalho **Ver valores**. Avaliar uma faixa de preço quando o menor valor, o formato e a unidade de cobrança estiverem confirmados. |
-| Biblioteca ou framework de produção | Escolher quando o primeiro protótipo revelar qual interação requer uma dependência. |
-
-## Comparação disponível no protótipo
-
-| Direção em teste | Imagem e geometria | Tipografia sugerida |
+| Direção | Mecânica da prévia | Tipografia original do mundo |
 | --- | --- | --- |
-| Terminal âmbar | Computador de mesa e janelas com linhas retas. | Chakra Petch nos títulos. |
-| Mapa orbital | Horizonte planetário, órbitas e retratos circulares. | Space Grotesk nos títulos. |
-| Trilha em pixel art | Caminho costeiro ao entardecer, marcadores e caixas de diálogo quadradas. | Pixelify Sans nos títulos. |
+| Vale da Retomada | O aluno e Felipe caminham pela estrada pintada. A visita a cada lugar abre uma atividade. | Crimson Text Semibold e itálico no mapa. |
+| BEST.OS | Aplicativos, janelas móveis, barra de tarefas e terminal com comandos. | Chakra Petch e monoespaçada do sistema. |
+| Cidade Sinal | O visitante conduz um sinal pela orla com rolagem, sintonia manual ou reprodução até a próxima estação. | Space Grotesk. |
 
-Atkinson Hyperlegible compõe o corpo nas três propostas. É possível fixar uma fonte e alternar a arte sem perder o contexto. Paleta, fonte de títulos e presença de um personagem em movimento seguem como explorações.
+Inter compõe o texto de interface e os valores. O diário permite testar títulos com outras famílias. A escolha do mundo final, a aparência do avatar de Felipe, o canal de contato e a oferta pública seguem abertos.
 
-Para novas entradas, registre a data da decisão, a formulação de Felipe, o efeito na página e as referências atualizadas.
+## Referências aplicadas
+
+A trilha ilustrada compartilhada por Felipe inspira a distribuição dos lugares ao longo de um percurso visível. O artigo de storytelling descreve o tabuleiro interativo de React GG e a travessia que o visitante controla na experiência da Singapore Airlines. No Atlas, uma ação útil acontece em cada parada. O artigo de tipografia levou ao teste de Crimson Text no nome do mapa e de Inter nas instruções.
+
+[Storytelling websites](https://htmlburger.com/blog/storytelling-websites/) · [User interface fonts](https://htmlburger.com/blog/user-interface-fonts/)
+
+O código do loop da própria BEST concentra a atenção num objeto, usa a ação do visitante para atravessar a cena e libera destinos exploráveis. No mapa, a dupla atravessa o terreno e a janela abre na direção do marco alcançado. Na cidade, um único sinal leva a narrativa de uma estação a outra.
+
+[Site da BEST](https://bestcourse.com.br/) · [Implementação do loop](https://github.com/RascalFelipe/best-landpage/blob/main/assets/orbit/orbit-arrival.js)
+
+Para novas entradas, registre a data, a decisão de Felipe e os arquivos atualizados.

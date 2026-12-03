@@ -1,252 +1,127 @@
 (() => {
-  const page = document.documentElement;
-  const all = selector => [...document.querySelectorAll(selector)];
-  const artButtons = all("[data-art-choice]");
-  const typeInputs = all('input[name="tipo"]');
-  const fontPanel = document.querySelector("#font-panel");
-  const fontButton = document.querySelector("#font-button");
-  const defaultTypeNames = {
-    terminal: "Terminal · Chakra Petch",
-    orbital: "Órbita · Space Grotesk",
-    pixel: "Pixel · Pixelify Sans"
-  };
-  const openingChoices = all("[data-topic-link]");
-  const topicButtons = all("[data-topic]");
-  const lessons = all("[data-lesson]");
-  const profiles = all("[data-profile]");
-  const dossiers = all("[data-dossier]");
-  const profileGroup = document.getElementById("roster-controls");
-  const formatInputs = all('input[name="formato"], input[name="frequencia"]');
-  const prices = document.querySelector(".prices");
-  const text = document.querySelector("#mensagem");
-  const restore = document.querySelector("#refresh-draft");
-  const copyStatus = document.querySelector("#copy-status");
-  const stops = all(".stop");
-  const route = document.querySelector(".route");
-  const topicPhrases = {
-    reunioes: "reuniões de trabalho",
-    entrevistas: "entrevistas em inglês",
-    cotidiano: "conversas do dia a dia"
-  };
-  let topic = "reunioes";
-  let suggestedMessage = "";
-  let hasEdited = false;
-
-  function reflectDesign() {
-    const { art, type } = page.dataset;
-    artButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.artChoice === art)));
-    typeInputs.forEach(input => { input.checked = input.value === type; });
-    document.querySelector("#auto-name").textContent = defaultTypeNames[art];
-    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue("--bg").trim();
+  const {icon,locations,apps,state}=Atlas;
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const dlg=$('#chapter'), content=$('#chapter-content');
+  const aliases={valores:'loja',historias:'alunos',conversa:'aula','pratica-reunioes':'aula','pratica-entrevistas':'aula','pratica-cotidiano':'aula'};
+  const worlds={jornada:['Mapa da jornada','Vale da','Retomada'],cyberpunk:['Rede de transmissão','Cidade','Sinal']};
+  const oldModes={pixel:'jornada',orbital:'cyberpunk',terminal:'computador'};
+  let restoreTarget=null, ticket=0, ready=false;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  $$('[data-icon]').forEach(e=>{e.innerHTML=icon(e.dataset.icon);e.setAttribute('aria-hidden','true');});
+  function address(id='',push=false){
+    if(location.protocol==='file:')return;
+    const url=new URL(location.href);
+    url.searchParams.delete('arte');url.searchParams.set('mundo',state.mode);url.hash=id;
+    if(state.font==='auto')url.searchParams.delete('fonte');else url.searchParams.set('fonte',state.font);
+    if(url.href!==location.href)history[push?'pushState':'replaceState']({mundo:state.mode},'',url);
   }
-
-  function replaceAddress(url) {
-    // File previews may prohibit changing query strings.
-    if (location.protocol !== "file:") history.replaceState(history.state, "", url);
+  function checkSeen(id){
+    if(locations.some(p=>p.id===id&&p.id!=='inicio'))state.seen.add(id);
+    $('#seen-count').textContent=state.seen.size+' de 5 locais';
+    $('#pips').innerHTML=locations.slice(1).map(p=>'<i class="'+(state.seen.has(p.id)?'lit':'')+'"></i>').join('');
+    AtlasTravel.refresh();
   }
-
-  function changeDesign(key, value) {
-    if (page.dataset[key] === value) return;
-    const anchor = stops.find(stop => stop.getBoundingClientRect().bottom > innerHeight * .33);
-    const offset = anchor?.getBoundingClientRect().top;
-    const maintainPosition = anchor && offset < innerHeight * .5;
-    page.dataset[key] = value;
-    reflectDesign();
-    const url = new URL(location.href);
-    url.searchParams.set("arte", page.dataset.art);
-    if (page.dataset.type === "auto") url.searchParams.delete("fonte");
-    else url.searchParams.set("fonte", page.dataset.type);
-    replaceAddress(url);
-    if (maintainPosition) {
-      const delta = anchor.getBoundingClientRect().top - offset;
-      if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "instant" });
+  function closeScene(returnFocus=true){
+    if(!dlg.open)return;
+    dlg.close();
+    if(returnFocus){const target=restoreTarget?.isConnected?restoreTarget:$('#follow');target?.focus({preventScroll:true});}
+  }
+  function dismiss(){closeScene();address('',false);}
+  function showScene(id){
+    checkSeen(id);
+    const point=locations.find(p=>p.id===id);
+    const strap=state.mode==='cyberpunk'?'Transmissão · '+(point?.city??'Arquivo'):point?.map??'Atlas do Inglês';
+    $('#place-strap').innerHTML=icon(point?.icon??apps[id].icon)+'<span>'+strap+'</span>';
+    dlg.dataset.place=id;AtlasChapters.fill(content,id,'scene');
+    if(!dlg.open)dlg.showModal();
+    content.scrollTop=0;
+    const heading=content.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+    if(!reduced.matches&&dlg.animate){
+      const marker=$('[data-marker="'+id+'"]'),a=marker?.getBoundingClientRect(),b=dlg.getBoundingClientRect();
+      const dx=a?Math.max(-180,Math.min(180,(a.left+a.width/2)-(b.left+b.width/2))):0;
+      const dy=a?Math.max(-105,Math.min(105,(a.top+a.height/2)-(b.top+b.height/2))):15;
+      dlg.animate([{opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(.83)'},{opacity:1,transform:'none'}],{duration:250,easing:'cubic-bezier(.2,.85,.25,1)'});
     }
-    scheduleProgress();
   }
-
-  artButtons.forEach(button => {
-    button.addEventListener("click", () => changeDesign("art", button.dataset.artChoice));
-  });
-  typeInputs.forEach(input => input.addEventListener("change", () => changeDesign("type", input.value)));
-  fontButton.addEventListener("click", () => {
-    fontPanel.showModal();
-    fontPanel.querySelector('input:checked').focus();
-  });
-  document.querySelector("#close-fonts").addEventListener("click", () => fontPanel.close());
-  document.querySelector("#back-to-page").addEventListener("click", () => fontPanel.close());
-  fontPanel.addEventListener("close", () => fontButton.focus({ preventScroll: true }));
-
-  function showProfile(id, animate = true) {
-    profiles.forEach((button, index) => {
-      const active = button.dataset.profile === id;
-      button.setAttribute("aria-selected", String(active));
-      button.tabIndex = active ? 0 : -1;
-      dossiers[index].hidden = !active;
-      dossiers[index].classList.toggle("reveal", active && animate);
-    });
-    scheduleProgress();
+  function jump(id,options={}){
+    if(id==='mapa'){changeMode('jornada');return;}
+    if(!apps[id])return;
+    const n=++ticket;
+    if(!dlg.open&&document.activeElement instanceof HTMLElement)restoreTarget=document.activeElement;
+    const record=()=>{if(options.record!==false)address(id,true);};
+    if(state.mode==='computador'){record();checkSeen(id);AtlasDesktop.open(id);return;}
+    if(id==='terminal'){changeMode('computador',false);AtlasDesktop.open('terminal');return;}
+    if(id==='diario'){record();AtlasTravel.stop();showScene(id);return;}
+    closeScene(false);
+    const at=AtlasTravel.position(id);
+    if(options.instant){AtlasTravel.switchWorld(at);record();showScene(id);}
+    else AtlasTravel.move(at,()=>{if(n===ticket){record();showScene(id);}});
   }
-
-  profileGroup.setAttribute("role", "tablist");
-  profiles.forEach((button, index) => {
-    const panel = dossiers[index];
-    button.setAttribute("role", "tab");
-    button.setAttribute("aria-controls", panel.id);
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", button.id);
-    panel.tabIndex = 0;
-    button.addEventListener("click", () => showProfile(button.dataset.profile));
-  });
-  profileGroup.addEventListener("keydown", event => {
-    const index = profiles.indexOf(event.target);
-    if (index < 0) return;
-    const vertical = profileGroup.getAttribute("aria-orientation") === "vertical";
-    const targets = {
-      [vertical ? "ArrowDown" : "ArrowRight"]: (index + 1) % profiles.length,
-      [vertical ? "ArrowUp" : "ArrowLeft"]: (index + profiles.length - 1) % profiles.length,
-      Home: 0, End: profiles.length - 1
-    };
-    if (!Object.hasOwn(targets, event.key)) return;
-    event.preventDefault();
-    const next = profiles[targets[event.key]];
-    showProfile(next.dataset.profile);
-    next.focus();
-  });
-  const wide = matchMedia("(min-width: 49.01rem)");
-  function orientProfiles() {
-    profileGroup.setAttribute("aria-orientation", wide.matches ? "vertical" : "horizontal");
-  }
-  wide.addEventListener("change", orientProfiles);
-  orientProfiles();
-
-  function syncPlan() {
-    const format = document.querySelector('input[name="formato"]:checked').value;
-    const times = document.querySelector('input[name="frequencia"]:checked').value;
-    const amount = prices.querySelector('[data-times="' + times + '"] [data-price="' + format + '"]').textContent;
-    const frequency = times === "1" ? "1 vez" : times + " vezes";
-    const grouped = format === "grupo";
-    document.querySelector("#monthly-total").textContent = amount;
-    document.querySelector("#monthly-terms").textContent =
-      (grouped ? "Em grupo · por pessoa" : "Individual") + " · " + frequency + " por semana · 60 min por aula";
-    const rhythm = ["uma vez", "duas vezes", "três vezes"][Number(times) - 1];
-    suggestedMessage = "Oi, Felipe! Quero retomar meu inglês e praticar " + topicPhrases[topic] +
-      ". Tenho interesse em aulas " + (grouped ? "em grupo" : "individuais") + ", " + rhythm +
-      " por semana. Podemos conversar sobre os horários?";
-    if (!hasEdited) text.value = suggestedMessage;
-    restore.hidden = !hasEdited || text.value === suggestedMessage;
-    copyStatus.textContent = "";
-  }
-
-  function showTopic(id, animate = true) {
-    if (!Object.hasOwn(topicPhrases, id)) return;
-    topic = id;
-    openingChoices.forEach(link => {
-      if (link.dataset.topicLink === topic) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    });
-    topicButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.topic === topic)));
-    lessons.forEach(lesson => {
-      const active = lesson.dataset.lesson === topic;
-      lesson.hidden = !active;
-      lesson.classList.toggle("reveal", active && animate);
-    });
-    showProfile(topic, false);
-    syncPlan();
-  }
-
-  openingChoices.forEach(link => {
-    link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      showTopic(link.dataset.topicLink);
-    });
-  });
-  topicButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      showTopic(button.dataset.topic);
-      const url = new URL(location.href);
-      url.hash = "pratica-" + topic;
-      replaceAddress(url);
-    });
-  });
-  function readTopicFromHash() {
-    const lesson = lessons.find(item => "#" + item.id === location.hash);
-    if (lesson && lesson.dataset.lesson !== topic) showTopic(lesson.dataset.lesson, false);
-  }
-  window.addEventListener("hashchange", readTopicFromHash);
-  all(".answer").forEach(answer => {
-    answer.addEventListener("toggle", () => {
-      if (!answer.open) return;
-      answer.parentElement.querySelectorAll(".answer[open]").forEach(sibling => {
-        if (sibling !== answer) sibling.open = false;
-      });
-    });
-  });
-  formatInputs.forEach(input => input.addEventListener("change", syncPlan));
-  text.addEventListener("input", () => {
-    hasEdited = text.value !== suggestedMessage;
-    restore.hidden = !hasEdited;
-    copyStatus.textContent = "";
-  });
-  restore.addEventListener("click", () => {
-    hasEdited = false;
-    text.value = suggestedMessage;
-    restore.hidden = true;
-    text.focus();
-  });
-  document.querySelector("#copy").addEventListener("click", async () => {
-    if (!text.value.trim()) {
-      copyStatus.textContent = "Escreva a mensagem que deseja copiar.";
-      text.focus();
-      return;
+  function changeMode(mode,write=true){
+    if(!['jornada','computador','cyberpunk'].includes(mode))mode='jornada';
+    ++ticket;AtlasTravel.stop();closeScene(false);
+    state.mode=mode;document.documentElement.dataset.mode=mode;
+    $$('[data-mode-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modeChoice===mode)));
+    const os=mode==='computador',city=mode==='cyberpunk';
+    $('#desktop').hidden=!os;$('#travel').hidden=os;$('#dialogue').hidden=os;$('#map-caption').hidden=os;$('#travel-tip').hidden=os;
+    $('.map-compass').hidden=os||city;$('#radio-rail').hidden=!city;
+    $('#status-title').textContent=os?'Janela ativa':city?'Frequência atual':'Local atual';
+    $('#travel').setAttribute('aria-label',city?'Cidade Sinal. Role para sintonizar as estações.':'Caminho. Role para viajar ou escolha um destino.');
+    if(os)AtlasDesktop.show();
+    else{
+      const words=worlds[mode];$('#area-label').textContent=words[0];
+      $('#world-name').innerHTML=words[1]+' <em>'+words[2]+'</em>';
+      $('#travel-tip span').textContent=city?'Role para sintonizar':'Role para caminhar';
+      AtlasTravel.switchWorld();
     }
-    try {
-      await navigator.clipboard.writeText(text.value);
-      copyStatus.textContent = "Mensagem copiada.";
-    } catch {
-      text.focus();
-      text.select();
-      let copied = false;
-      try { copied = document.execCommand("copy"); } catch { /* Selection remains available. */ }
-      copyStatus.textContent = copied ? "Mensagem copiada." : "Texto selecionado. Use a opção Copiar do seu dispositivo.";
-    }
-  });
-
-  const navLinks = all(".header-content nav a");
-  let frame = 0;
-  function drawProgress() {
-    frame = 0;
-    const bounds = route.getBoundingClientRect();
-    const reference = innerHeight * .42;
-    const fraction = Math.max(0, Math.min(1, (reference - bounds.top) / Math.max(1, bounds.height)));
-    route.style.setProperty("--reading", String(fraction));
-    let current;
-    for (const stop of stops) {
-      if (stop.getBoundingClientRect().top <= reference) current = stop;
-    }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = stops[stops.length - 1];
-    stops.forEach(stop => stop.toggleAttribute("data-current", stop === current));
-    navLinks.forEach(link => {
-      if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+    if(write)address('',true);
+  }
+  function refresh(root,btn){
+    const scene=root===content, id=root.dataset.app;
+    const attrs=[...btn.attributes].filter(a=>a.name.startsWith('data-'));
+    const attr=attrs[0], selector=attr?'['+attr.name+'="'+CSS.escape(attr.value)+'"]':null;
+    const top=root.scrollTop;
+    AtlasChapters.fill(root,id,scene?'scene':'os-'+id);root.scrollTop=top;
+    if(scene){const h=root.querySelector('h2');h.tabIndex=-1;}
+    if(selector)root.querySelector(selector)?.focus({preventScroll:true});
+    $$('.app-content').forEach(other=>{
+      if(other===root||other.closest('.os-window').hidden||!['diario','contato','loja','alunos'].includes(other.dataset.app))return;
+      if(other.dataset.app==='contato'&&other.contains(document.activeElement))return;
+      AtlasChapters.fill(other,other.dataset.app,'os-'+other.dataset.app);
     });
   }
-  function scheduleProgress() {
-    if (!frame) frame = requestAnimationFrame(drawProgress);
-  }
-  window.addEventListener("scroll", scheduleProgress, { passive: true });
-  window.addEventListener("resize", scheduleProgress);
-  if ("ResizeObserver" in window) new ResizeObserver(scheduleProgress).observe(route);
-
-  page.classList.add("enhanced");
-  all("[data-needs-js]").forEach(el => { el.hidden = false; });
-  profileGroup.hidden = false;
-  prices.open = false;
-  reflectDesign();
-  const startingLesson = lessons.find(item => "#" + item.id === location.hash);
-  showTopic(startingLesson?.dataset.lesson || topic, false);
-  requestAnimationFrame(() => {
-    const target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView({ behavior: "instant" });
-    scheduleProgress();
+  const actions={refresh,go:jump};
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-mode-choice],[data-open]');
+    if(b){if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();if(b.dataset.modeChoice){if(b.dataset.modeChoice!==state.mode)changeMode(b.dataset.modeChoice);}else jump(b.dataset.open);return;}
+    const root=e.target.closest('.app-content,#chapter-content');if(root)AtlasChapters.handle(root,e,actions);
   });
+  document.addEventListener('input',e=>{if(e.target.matches('[data-draft]'))state.draft=e.target.value;});
+  document.addEventListener('change',e=>{if(!e.target.matches('[data-font]'))return;state.font=e.target.value;document.documentElement.dataset.font=state.font;address(location.hash.slice(1));});
+  document.addEventListener('submit',e=>{
+    const form=e.target.closest('[data-command]');if(!form)return;e.preventDefault();
+    const input=form.querySelector('input'),v=input.value;input.value='';AtlasChapters.command(v,jump,form.closest('.app-content'));
+  });
+  document.addEventListener('keydown',e=>{
+    const selected=e.target.closest('[data-profile]');if(!selected)return;
+    const keys={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1,Home:0,End:2};if(!Object.hasOwn(keys,e.key))return;
+    e.preventDefault();const next=['Home','End'].includes(e.key)?keys[e.key]:(Number(selected.dataset.profile)+keys[e.key]+3)%3;
+    selected.closest('.roster-pick').querySelector('[data-profile="'+next+'"]').click();
+  });
+  $('#close-place').addEventListener('click',dismiss);
+  dlg.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+  dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();});
+  function fromAddress(){
+    const url=new URL(location.href),qs=url.searchParams,mode=qs.get('mundo')||oldModes[qs.get('arte')]||'jornada';
+    const ft=qs.get('fonte');state.font=['crimson','chakra','space','pixelify'].includes(ft)?ft:'auto';document.documentElement.dataset.font=state.font;
+    if(!ready||mode!==state.mode)changeMode(mode,false);
+    const hash=url.hash.slice(1),id=aliases[hash]||hash;
+    if(hash.startsWith('pratica-')&&Object.hasOwn(Atlas.lessons,hash.slice(8)))state.topic=hash.slice(8);
+    if(apps[id])jump(id,{record:false,instant:true});
+    else {closeScene(false);if(ready&&state.mode==='computador')AtlasDesktop.home();}
+    ready=true;
+  }
+  window.addEventListener('popstate',fromAddress);
+  window.addEventListener('hashchange',()=>{if((aliases[location.hash.slice(1)]||location.hash.slice(1))!==content.dataset.app||!dlg.open)fromAddress();});
+  AtlasDesktop.init(jump,id=>address(id??'',false));AtlasTravel.init(jump);fromAddress();checkSeen('inicio');
 })();

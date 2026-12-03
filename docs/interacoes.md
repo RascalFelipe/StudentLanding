@@ -1,42 +1,28 @@
-# Componentes e movimento
+# Como se percorre o Atlas
 
-O protótipo usa uma linha de leitura contínua e leva a situação escolhida até o contato. A barra de comparação troca arte e tipografia no lugar, com endereços HTTP que guardam a combinação. O destaque interativo é o seletor de depoimentos. A moldura âmbar, o foco e o encaixe dos painéis dão continuidade visual ao restante da página. Os tempos abaixo são propostas para testar, alinhadas à regra geral de até 250 ms do guia-mãe. O guia visual já permite experimentar a troca de perfil com CSS e JavaScript nativo.
+## Três comportamentos para os mesmos destinos
 
-## Comportamentos propostos
-
-| Componente | Gesto e resposta | Teclado, toque e movimento reduzido |
+| Mundo | Movimento | Entrada e saída |
 | --- | --- | --- |
-| Ação principal e link de preço | Ao apontar, a borda ganha contraste. Ao pressionar, o botão responde em cerca de 100 ms. O clique segue o link imediatamente. | Foco de 2 px com folga. Alvo de 44 px proposto. Os rótulos explicam o destino. |
-| Navegação por seção | Links para âncoras. Ao cruzar uma seção, o marcador passa ao título atual. | Expor a seção com `aria-current="location"`, testar o histórico e ajustar `scroll-margin` se houver cabeçalho fixo. |
-| Amostra de aula | A situação e a tarefa ficam abertas. **Ver uma resposta em inglês** revela uma fala possível e uma observação de Felipe. | Usar `details` e `summary`. A amostra e o controle funcionam sem JavaScript. |
-| Seletor de depoimentos | Ao tocar ou clicar, a moldura muda no mesmo instante e a nova ficha entra em cerca de 180 ms. O retrato, o nome e o texto mudam juntos. | Abas verticais no desktop e horizontais no celular. As setas acompanham a orientação, com Home e End para os extremos. Tab leva ao painel e segue pela página. A primeira ficha vem aberta. Na preferência reduzida, trocar diretamente. |
-| Valores | Comparação em colunas no desktop e blocos empilhados no celular. Mostrar a frequência ao lado do preço e a unidade de cobrança em cada opção. | Leitura completa sem carrossel, animação de contagem ou gestos laterais. |
-| Dúvidas | O título de cada pergunta abre a resposta por ação da pessoa. | O controle nativo comunica o estado. Os links do rodapé continuam acessíveis com a resposta aberta. |
+| Vale da Retomada | A rolagem nativa move aluno e guia pela estrada desenhada no terreno. A câmera acompanha a dupla e volta com ela quando a pessoa sobe. | O toque em um marco percorre a distância e abre o destino. Fechar ou Esc retorna ao mapa. O diário e a barra inferior dão caminhos diretos. |
+| BEST.OS | O visitante abre aplicativos por ícone ou digitando no terminal. As janelas aceitam foco, movimento pela barra de título em telas amplas, maximização, minimização e restauração. | A barra de tarefas reabre um aplicativo minimizado. Em telas pequenas, as janelas ocupam a área disponível. `ajuda` mostra os comandos e `mapa` retorna ao vale. |
+| Cidade Sinal | Um sinal percorre uma orla ilustrada. Rolagem e controle de frequência movem a câmera nos dois sentidos. A reprodução percorre uma estação e pode ser pausada ou interrompida pelo visitante. | Cada estação traz uma transmissão de Felipe. O visitante pode abrir a estação atual ou a próxima e usar os atalhos para as demais. |
 
-Na galeria, combinar o estado selecionado (`aria-selected`), uma marca visível e uma borda. Separar foco de teclado e seleção visual. Usar retrato decorativo quando o nome autorizado já estiver no rótulo. Se o script falhar, apresentar os relatos como artigos em ordem. Reservar espaço para os retratos e acomodar diferentes comprimentos de fala. Em telas estreitas, manter opções nomeadas e acionáveis por toque; rolar a página continua sendo um gesto vertical.
+## O que cada lugar faz
 
-[Padrão de abas da WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) · [Preferência de movimento no CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
+- **Acampamento.** Retrato ilustrado, função do guia, especialidade, formação e abordagem. A ficha leva diretamente à oficina.
+- **Oficina.** Três situações, uma pista opcional por situação e duas escolhas por fala. A resposta do interlocutor muda conforme a escolha. Felipe comenta a tentativa.
+- **Guilda.** Seletor de personagens por clique, toque ou setas. Home e End chegam aos extremos. Cada retrato abre o objetivo e a história correspondente, com identificação da natureza ilustrativa na prévia.
+- **Loja.** Prateleira de passes individual e em grupo. A frequência muda preço e resumo. Guardar na mochila equipa uma única opção e prepara o próximo contato. Examinar outro passe preserva o equipado.
+- **Farol.** A mensagem inicial reúne o objetivo e o passe guardado. Uma edição manual permanece ao mudar de mundo. Restaurar o texto das escolhas é uma ação explícita. O envio externo depende do futuro canal escolhido por Felipe.
+- **Diário.** Mostra os destinos visitados, o passe guardado, a comparação tipográfica e a versão em texto.
 
-## Escolha de tecnologia
+## Movimento e tecnologia
 
-| Opção | Quando faz sentido | Custo e limite |
-| --- | --- | --- |
-| HTML + CSS + JavaScript nativo | Começar pelas âncoras, pelo exemplo de aula, pelo feedback e pela galeria. Usar Intersection Observer para o marcador de seção. | O conteúdo chega no HTML e os estados simples são fáceis de manter. O observer informa mudanças de visibilidade. Uma trajetória contínua precisa de outra técnica. |
-| Motion para React | Se a página adotar React e a galeria pedir transições coordenadas entre retrato, moldura e texto, testar `layoutId` e `AnimatePresence` somente nessa área. | Introduz a dependência de animação e a integração com React. Respeitar movimento reduzido e interromper a animação anterior em escolhas rápidas. |
-| GSAP + ScrollTrigger | Se o teste do personagem justificar uma trajetória ilustrada com vários eventos sincronizados, vincular uma linha do tempo ao progresso da rolagem natural. | Requer mapa responsivo e cuidado com redimensionamento. Carregar só no trecho que o usa. Evitar duas bibliotecas fazendo a mesma transição. |
+O protótipo é feito com HTML, CSS e JavaScript locais. A estrada e a faixa de sinal usam curvas interpoladas e uma posição única para o desenho da rota, os viajantes e a câmera. O relógio de animação do navegador conduz viagens voluntárias e reprodução. A Web Animations API liga a posição de um marco à entrada da interface. Os painéis de leitura usam diálogo nativo, e o computador mantém suas janelas independentes.
 
-[Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) · [Motion e transições de layout](https://motion.dev/docs/react-layout-animations) · [AnimatePresence](https://motion.dev/docs/react-animate-presence) · [Movimento reduzido no Motion](https://motion.dev/docs/react-use-reduced-motion) · [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+A opção de movimento reduzido exibe a chegada imediatamente ao escolher um destino, dispensa o ciclo de caminhada e a entrada animada e avança uma estação por comando de reprodução. A pessoa pode escolher todos os destinos sem rolar. Para leitura linear, há uma versão em texto que funciona sem JavaScript.
 
-## Dois experimentos independentes
+Se o roteiro ganhar coreografias longas com eventos sincronizados, GSAP pode coordená-las como no site da BEST. Uma cena com câmera tridimensional, oclusão e profundidade real poderia justificar Three.js. O mapa atual usa arte bidimensional autoral e pontos colocados na estrada pintada.
 
-**Personagem no caminho.** Começar com uma pequena faixa entre a amostra e os depoimentos. Na opção simples, três marcos indicam a posição. Na alternativa, um sprite original acompanha o mesmo trajeto enquanto a pessoa rola e para quando ela para. Inverter a direção ao subir. Pular direto para Valores precisa atualizar a posição em um único passo. No celular ou com movimento reduzido, usar os marcos estáticos e o nome da seção. Comparar se a pessoa encontra valores e contato com a mesma facilidade nas duas versões.
-
-**Abertura de telas de RPG.** Começar com a troca voluntária de perfil. Se fizer sentido levar o efeito às seções, testar a entrada curta apenas na moldura de um painel quando ele passa pelo campo de visão. Títulos, preço e links já chegam desenhados. Preservar a rolagem nativa, os links de seção, o zoom e o botão Voltar. Conferir se a pessoa entende que pode continuar descendo depois do primeiro painel.
-
-## Leitura e desempenho
-
-Separar ilustração e texto em camadas diferentes. O brilho, a retícula e as marcas de registro ficam restritos à área visual. Um fundo sólido sustenta os parágrafos. Animar preferencialmente opacidade e transformações pequenas e cessar o efeito quando a interação termina. Na preferência por movimento reduzido, usar moldura, texto e troca de estado imediata.
-
-Na página de produção, carregar retratos abaixo da dobra com dimensões reservadas e entregar o conteúdo principal no HTML. No primeiro protótipo, conferir celular estreito, navegação por âncora, teclado completo, bloqueio de scripts e preferência de movimento. Para a produção, acompanhar LCP, INP e CLS. As referências de bom desempenho no 75º percentil são, respectivamente, até 2,5 s, 200 ms e 0,1.
-
-[Core Web Vitals](https://web.dev/articles/vitals)
+[Loop da BEST](https://github.com/RascalFelipe/best-landpage/blob/main/assets/orbit/orbit-arrival.js) · [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) · [GSAP](https://gsap.com/docs/v3/) · [Three.js](https://threejs.org/)
